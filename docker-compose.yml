@@ -1,0 +1,15 @@
+version: "3"
+
+services:
+
+  train:
+    build: .
+    volumes:
+      - .:/app
+    command: python train.py --timesteps 1000 --reward_type shaped
+
+  evaluate:
+    build: .
+    volumes:
+      - .:/app
+    command: python evaluate.py --model_path models/ppo_model.zip
